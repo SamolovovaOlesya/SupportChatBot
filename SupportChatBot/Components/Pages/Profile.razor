@@ -1,0 +1,7 @@
+@page "/profile"
+@inject UserSession Session
+@inject WorkspaceService Workspace
+@inject NavigationManager Nav
+<h1>Личный кабинет</h1>
+<section class="panel">@if(Session.Id==0){<form class="fields" @onsubmit="Login" @onsubmit:preventDefault><h2>@(register?"Регистрация":"Вход")</h2><label>Имя<input required @bind="name"/></label><label>Пароль<input required type="password" @bind="password"/></label><button class="button">Продолжить</button><button type="button" @onclick="()=>register=!register">@(register?"Уже есть аккаунт":"Создать аккаунт")</button><p>@message</p></form>}else{<h2>@Session.Avatar @Session.Name</h2><p>Роль: @Session.Role</p><p>Выберите аватар</p>@foreach(var a in new[]{"✳","🌙","🌿","⭐","🦊"}){<button @onclick="()=>Workspace.Avatar(a)">@a</button>}<p><a href="history">Моя история →</a></p><button @onclick="Logout">Выйти</button>}</section>
+@code{string name="",password="",message="";bool register;async Task Login(){message=await Workspace.Login(name,password,register);password="";if(message=="")Nav.NavigateTo("/");}void Logout(){Session.Logout();Nav.NavigateTo("/");}}

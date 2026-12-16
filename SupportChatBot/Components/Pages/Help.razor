@@ -1,0 +1,4 @@
+@page "/help"
+@inject IChatService Service
+<div class="eyebrow">RESOLVE / HELP CENTER</div><h1>Справочный центр</h1><p class="muted">Найдите инструкцию или откройте чат поддержки.</p><input class="search" placeholder="Поиск инструкций" @bind="search" @bind:event="oninput"/><div class="stats">@foreach(var e in entries.Where(e=>(e.Question+e.Category+e.Answer).Contains(search,StringComparison.OrdinalIgnoreCase))){<section class="panel"><span class="pill">@e.Category</span><h3>@e.Question</h3><details><summary>Читать инструкцию</summary><p>@e.Answer</p></details></section>}</div><a class="button" href="chat">Не нашли ответ? Написать в чат →</a>
+@code{string search="";List<KnowledgeEntry> entries=new();protected override async Task OnInitializedAsync()=>entries=await Service.Knowledge();}

@@ -1,0 +1,3 @@
+@inherits LayoutComponentBase
+@inject UserSession Session
+<div class="shell @(Session.Dark?"dark":"")"><aside><div class="brand"><span class="logo">✳</span><div>resolve<span class="dot">.</span><small>SUPPORT STUDIO</small></div></div><div class="navlabel">РАБОЧЕЕ ПРОСТРАНСТВО</div><NavMenu/><div class="sidebottom"><span class="online"></span> Система онлайн <small>Локальная база знаний</small></div></aside><main><header><span>Рабочее пространство / Поддержка</span><div class="profile"><button @onclick="()=>Session.Dark=!Session.Dark">☀ / ☾</button><a href="profile">@Session.Avatar @Session.Name</a></div></header><article>@Body</article></main></div>

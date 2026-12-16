@@ -1,0 +1,5 @@
+@page "/admin"
+@inject UserSession Session
+@inject WorkspaceService Workspace
+<h1>Панель администратора</h1>@if(!Session.IsAdmin){<p>Доступ только администратору.</p><a href="profile">Войти →</a>}else{<div class="stats"><a class="panel tile" href="tickets">Управление заявками →</a><a class="panel tile" href="knowledge">Обучение бота →</a><a class="panel tile" href="reports">Аналитика →</a></div><section class="panel"><h2>Пользователи</h2>@foreach(var u in users){<div class="entry">@u.Avatar @u.Name · @u.Role @if(u.Id!=Session.Id){<button @onclick="()=>Change(u)">Изменить роль</button>}</div>}</section>}
+@code{List<User> users=new();protected override async Task OnInitializedAsync()=>users=await Workspace.Users();async Task Change(User u){await Workspace.ChangeRole(u.Id,u.Role=="Admin"?"User":"Admin");users=await Workspace.Users();}}
